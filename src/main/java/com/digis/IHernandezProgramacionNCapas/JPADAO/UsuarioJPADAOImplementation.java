@@ -268,7 +268,6 @@ public class UsuarioJPADAOImplementation implements IUsuarioJPADAO {
 
     private List<ErrorCM> ValidarDatos(List<UsuariosJPA> usuarios) {
         List<ErrorCM> errores = new ArrayList<>();
-        Result result = new Result();
         int linea = 1;
         for (UsuariosJPA usuario : usuarios) {
 
@@ -311,10 +310,10 @@ public class UsuarioJPADAOImplementation implements IUsuarioJPADAO {
 ////            }
             String fechaStr = usuario.getFechaNacimiento() == null ? "" : new SimpleDateFormat("yyyy-MM-dd").format(usuario.getFechaNacimiento());
             //  Formato de fecha
-//            if (usuario.getFechaNacimiento() == null) {
-//                ErrorCM errorCM = new ErrorCM(linea, fechaStr, "La Fecha de Nacimiento tiene un campo erroneo, esta vacia o formato invalido");
-//                errores.add(errorCM);
-//            }
+            if (usuario.getFechaNacimiento() == null) {
+                ErrorCM errorCM = new ErrorCM(linea, fechaStr, "La Fecha de Nacimiento tiene un campo erroneo, esta vacia o formato invalido");
+                errores.add(errorCM);
+            }
 //
 //            //Comparacion con Apellidos Nombre y Fecha
 //            if (usuario.getCurp() == null || usuario.getCurp() == "") {
@@ -323,15 +322,15 @@ public class UsuarioJPADAOImplementation implements IUsuarioJPADAO {
 //            }
 //
             //Digitos 10
-//            if (usuario.getTelefono() == null || usuario.getTelefono() == "" || usuario.getTelefono().length() <= 10 || !usuario.getTelefono().matches("\\d+")) {
-//                ErrorCM errorCM = new ErrorCM(linea, usuario.getTelefono(), "La telefono tiene un campo erroneo, esta vacio o num minimo de 10 digitos");
-//                errores.add(errorCM);
-//            }
-//
-//            if (usuario.getCelular() == null || usuario.getCelular() == "" || usuario.getCelular().length() <= 10 || !usuario.getCelular().matches("\\d+")) {
-//                ErrorCM errorCM = new ErrorCM(linea, usuario.getCelular(), "El celular tiene un campo erroneo, esta vacio o num minimo de 10 digitos");
-//                errores.add(errorCM);
-//            }
+            if (usuario.getTelefono() == null || usuario.getTelefono() == "" || usuario.getTelefono().length() <= 10 || !usuario.getTelefono().matches("\\d+")) {
+                ErrorCM errorCM = new ErrorCM(linea, usuario.getTelefono(), "La telefono tiene un campo erroneo, esta vacio o num minimo de 10 digitos");
+                errores.add(errorCM);
+            }
+
+            if (usuario.getCelular() == null || usuario.getCelular() == "" || usuario.getCelular().length() <= 10 || !usuario.getCelular().matches("\\d+")) {
+                ErrorCM errorCM = new ErrorCM(linea, usuario.getCelular(), "El celular tiene un campo erroneo, esta vacio o num minimo de 10 digitos");
+                errores.add(errorCM);
+            }
 //
 //            if (usuario.getRolML() == null || usuario.getRolML().getIdRol() == 0 || usuario.getRolML().getIdRol() > 4) {
 //                ErrorCM errorCM = new ErrorCM(linea, usuario.getTelefono(), "La telefono tiene un campo erroneo, esta vacio o num minimo de 10 digitos");

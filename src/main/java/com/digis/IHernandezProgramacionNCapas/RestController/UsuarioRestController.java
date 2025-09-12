@@ -79,21 +79,16 @@ public class UsuarioRestController {
         return ResponseEntity.status(result.status).body(result);
     }
 
-//    @PostMapping("/cargaMasiva")
-//    @Operation(description = "Metodo que agrega a Usuarios mediante la carga de un documento")
-//    public ResponseEntity<?> CargaMasiva(@RequestParam("file") MultipartFile  file) {
-//        Result result = usuarioJPADAOImplementation.VerificaArchivo(file);
-//        return ResponseEntity.status(result.status).body(result);
-//    }
+
     @PostMapping("/cargaMasiva")
     public ResponseEntity CargaMasiva(@RequestParam("file") MultipartFile file) {
+        
         ResultadoArc resultado = usuarioJPADAOImplementation.VerificaArchivo(file);
-
         if (!resultado.isArchivoCorrecto()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(resultado);
         }
-
         return ResponseEntity.ok(resultado);
     }
 
+    
 }
